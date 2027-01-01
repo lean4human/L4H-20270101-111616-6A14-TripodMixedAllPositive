@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The ordered distinguished entries contribute separately, with the first unscaled. At weight one the first distinguished entry and the singleton tower give two possibilities.",
+      "clause": "mixed-all-positive-count",
+      "conclusion": "The coefficient equals the count of mixed-center tripods with that weight.",
+      "definitions": "The finite coefficient extractor uses the corresponding side spacing, leading monomial weights and tower factors from the pinned displayed definition.",
+      "dependencies": "Geometric inverse factors track part multiplicities, and the finite partition enumeration uses the same size and cutoff.",
+      "hypotheses": "All three factors have positive signs and only side partitions and towers satisfying their assigned cutoff are counted.",
+      "nonvacuity": "The stated sign choices can all be substituted in the integer series. The explicitly checked low-degree values give an instance of the intended domain.",
+      "quantifiers": "Every natural weight, including zero, for the all-positive mixed-center specialization.",
+      "scope_and_credit": "Andrews and El Bachraoui give this exact assertion in the frozen source. The stated coefficient comparison keeps the source's full degree range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c53bfc7c95de53e487cbc59929f717824498e2f15a52e899228517b08a341e83",
+  "repository": "lean4human/L4H-20270101-111616-6A14-TripodMixedAllPositive",
+  "reviewer_operation": "site-review-6CUbLQAaUuDiSzF8qxeQSNtc6mmw1EBrfBn30QC7Psc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The assigned source proposition concerns every natural weight, including zero, for the all-positive mixed-center specialization. The coefficient equals the count of mixed-center tripods with that weight. The ordered distinguished entries contribute separately, with the first unscaled. At weight one the first distinguished entry and the singleton tower give two possibilities. The Lean clause preserves those restrictions and makes the corresponding assertion on integer coefficients.",
+  "source_digest": "1ecef6c297b8dca568bd9f3a48d2eba377f6f74866f9be8c7fee1de187941d4e",
+  "target_id": "proposition"
+}

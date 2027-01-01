@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$W_{1,1,1}(q)=W(q)$",
+      "id": "mixed-all-positive-count",
+      "lean_fragment": "def wishpool_target_prop : Prop :=",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-880918670523e7c5c007cbf8f964aa76ee431626",
+  "reading": {
+    "en": {
+      "contribution": "Identify every coefficient with the independently defined mixed-center count, retaining the mixed distinguished entries and even side bounds.",
+      "credit": "George E. Andrews and Mohamed El Bachraoui define and identify the unsigned counting series in the cited edition.",
+      "motivation": "The source identifies this specialization with its earlier unsigned counting model.",
+      "statement": "For every natural number $N$, the coefficient of $q^N$ in $W_{1,1,1}(q)$ is the number of mixed-center tripods of weight $N$. This is $W_{1,1,1}(q)=W(q)$.",
+      "title": "Mixed-center tripod counts from the signed series with positive signs"
+    },
+    "zh": {
+      "contribution": "核验混合中心全正号级数的逐次系数与独立定义的混合中心计数相等，并区分特征数与侧支偶数界。",
+      "credit": "计数模型及全正号对应由 George E. Andrews 和 Mohamed El Bachraoui 给出。",
+      "motivation": "原文将这一特化与前文不带符号的计数模型对应。",
+      "statement": "对每个自然数 $N$，$W_{1,1,1}(q)$ 的 $q^N$ 系数等于重量为 $N$ 的混合中心三叉分拆数，即 $W_{1,1,1}(q)=W(q)$。",
+      "title": "全正号带符号级数给出的混合中心三叉分拆计数"
+    }
+  },
+  "repository": "lean4human/L4H-20270101-111616-6A14-TripodMixedAllPositive",
+  "review_scope": {
+    "boundary_cases": "Weight one has two objects. There is the same tower-only contribution as in the even-center model, and one further contribution from first distinguished entry one with all three partitions empty.",
+    "correspondence": {
+      "conclusion": "For every natural number $N$, the coefficient of $q^N$ in $W_{1,1,1}(q)$ is the number of mixed-center tripods of weight $N$. This is $W_{1,1,1}(q)=W(q)$.",
+      "correspondence": "The counter treats the first distinguished entry as its index in the weight, while its side bound remains twice that index. The second entry remains even. This distinguishes the two parity-restricted unsigned counting problems.",
+      "definitions": "Use the integer formal power series in equation (3.6). The ordered distinguished entries $(m,2n)$ are separate from the partitions and both contribute to the weight. The side branches have even parts bounded above by $2m$ and $2n$ respectively, and every tower part is odd and strictly greater than $2m+2n$. The weight also includes all three partition sizes.",
+      "hypotheses": "Every degree is a natural number. Zero sizes and empty partitions are allowed as specified.",
+      "reviewer": "site-review-6CUbLQAaUuDiSzF8qxeQSNtc6mmw1EBrfBn30QC7Psc",
+      "scope": "The source equality for the all-positive specialization is interpreted coefficient by coefficient over every natural degree.",
+      "source_statement": "For every natural number $N$, the coefficient of $q^N$ in $W_{1,1,1}(q)$ is the number of mixed-center tripods of weight $N$. This is $W_{1,1,1}(q)=W(q)$."
+    },
+    "dependencies": "Mathlib supplies integer formal series, inverses with constant coefficient one, and finite enumeration of ordinary integer partitions. The two sides have separate definitions.",
+    "domains": "Natural sizes, finite integer partitions and formal power series with integer coefficients.",
+    "nonvacuity": "In degree zero the empty object contributes one and both sides are defined.",
+    "preparer": "site-publication-880918670523e7c5c007cbf8f964aa76ee431626",
+    "reviewer": "site-review-6CUbLQAaUuDiSzF8qxeQSNtc6mmw1EBrfBn30QC7Psc",
+    "source_sha256": "1ecef6c297b8dca568bd9f3a48d2eba377f6f74866f9be8c7fee1de187941d4e",
+    "target_digest": "7569cbade6a44cd1dbbc37bc878772680678befcf6c8f7c3b03ec57233129a5d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "George E. Andrews",
+      "Mohamed El Bachraoui"
+    ],
+    "locator": "Section 3, page 9, sentence immediately after equation (3.6), all-positive mixed-center series.",
+    "path": "README.md",
+    "prior_credit": "George E. Andrews and Mohamed El Bachraoui define and identify the unsigned counting series in the cited edition.",
+    "revision": "880918670523e7c5c007cbf8f964aa76ee431626",
+    "sha256": "1ecef6c297b8dca568bd9f3a48d2eba377f6f74866f9be8c7fee1de187941d4e"
+  },
+  "source_digest": "1ecef6c297b8dca568bd9f3a48d2eba377f6f74866f9be8c7fee1de187941d4e",
+  "sources": {
+    "README.md": {
+      "sha256": "1ecef6c297b8dca568bd9f3a48d2eba377f6f74866f9be8c7fee1de187941d4e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators PowerSeries.WithPiTopology\n\nnoncomputable def tripodSourceInverse (sign : ℤ) (exponent : ℕ) : PowerSeries ℤ :=\n  PowerSeries.invOfUnit (1 - PowerSeries.C sign * PowerSeries.X ^ exponent) 1\n\nnoncomputable def tripodSourceSummand (base leftWeight rightWeight : ℕ) (a b c : ℤ)\n    (p : ℕ × ℕ) : PowerSeries ℤ :=\n  (PowerSeries.X : PowerSeries ℤ) ^ (leftWeight * p.1 + rightWeight * p.2) *\n    (∏ j ∈ Finset.range p.1, tripodSourceInverse a (base * (j + 1))) *\n    (∏ j ∈ Finset.range p.2, tripodSourceInverse b (base * (j + 1))) *\n    (∏' j : ℕ, tripodSourceInverse c (base * (p.1 + p.2 + j) + 1))\n\nnoncomputable def tripodSourceSeries (base leftWeight rightWeight : ℕ) (a b c : ℤ) :\n    PowerSeries ℤ :=\n  ∑' p : ℕ × ℕ, tripodSourceSummand base leftWeight rightWeight a b c p\n\nnoncomputable def tripodParityCount (leftWeight degree : ℕ) : ℕ :=\n  ∑ m ∈ Finset.range (degree + 1), ∑ n ∈ Finset.range (degree + 1),\n    ∑ leftSize ∈ Finset.range (degree + 1), ∑ rightSize ∈ Finset.range (degree + 1),\n      let used := leftWeight * m + 2 * n + leftSize + rightSize\n      if used ≤ degree then\n        (Nat.Partition.restricted leftSize fun part => part % 2 = 0 ∧ part ≤ 2 * m).card *\n        (Nat.Partition.restricted rightSize fun part => part % 2 = 0 ∧ part ≤ 2 * n).card *\n        (Nat.Partition.restricted (degree - used) fun part => part % 2 = 1 ∧ 2 * (m+n) < part).card\n      else 0\n\ndef wishpool_target_prop : Prop :=\n  ∀ degree : ℕ,\n    (tripodSourceSeries 2 1 2 1 1 1).coeff degree = (tripodParityCount 1 degree : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "7569cbade6a44cd1dbbc37bc878772680678befcf6c8f7c3b03ec57233129a5d"
+  },
+  "target_id": "proposition"
+}
