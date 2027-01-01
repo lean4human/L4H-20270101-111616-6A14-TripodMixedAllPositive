@@ -9,5 +9,34 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20270101-111616-6A14-TripodMixedAllPositive",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "7569cbade6a44cd1dbbc37bc878772680678befcf6c8f7c3b03ec57233129a5d",
+      "source": {
+        "revision": "880918670523e7c5c007cbf8f964aa76ee431626",
+        "path": "README.md",
+        "sha256": "1ecef6c297b8dca568bd9f3a48d2eba377f6f74866f9be8c7fee1de187941d4e",
+        "authors": [
+          "George E. Andrews",
+          "Mohamed El Bachraoui"
+        ],
+        "locator": "Section 3, page 9, sentence immediately after equation (3.6), all-positive mixed-center series.",
+        "prior_credit": "George E. Andrews and Mohamed El Bachraoui define and identify the unsigned counting series in the cited edition."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every natural number $N$, the coefficient of $q^N$ in $W_{1,1,1}(q)$ is the number of mixed-center tripods of weight $N$. This is $W_{1,1,1}(q)=W(q)$.",
+          "title": "Mixed-center tripod counts from the signed series with positive signs",
+          "value": "Identify every coefficient with the independently defined mixed-center count, retaining the mixed distinguished entries and even side bounds."
+        },
+        "zh": {
+          "statement": "对每个自然数 $N$，$W_{1,1,1}(q)$ 的 $q^N$ 系数等于重量为 $N$ 的混合中心三叉分拆数，即 $W_{1,1,1}(q)=W(q)$。",
+          "title": "全正号带符号级数给出的混合中心三叉分拆计数",
+          "value": "核验混合中心全正号级数的逐次系数与独立定义的混合中心计数相等，并区分特征数与侧支偶数界。"
+        }
+      }
+    }
+  }
 }
